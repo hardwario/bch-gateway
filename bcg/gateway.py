@@ -183,7 +183,7 @@ class Gateway:
             logging.error('Connection refused from reason: %s', lut.get(rc, 'unknown code'))
 
         if rc == paho.mqtt.client.CONNACK_ACCEPTED:
-            for topic in self._sub:
+            for topic in list(self._sub):
                 logging.debug('subscribe %s', topic)
                 client.subscribe(self._config['base_topic_prefix'] + topic)
 
